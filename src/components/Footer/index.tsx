@@ -1,8 +1,10 @@
+import { Typography, Box } from '@mui/material'
+
 const Footer = () => {
   return (
-    <div>
-      <p>&copy;SgnCycles</p>
-    </div>
+    <Box className="footer">
+      <Typography align="center">&copy;SgnCycles</Typography>
+    </Box>
   )
 }
 

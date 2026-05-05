@@ -1,7 +1,7 @@
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { TimePicker } from '@mui/x-date-pickers/TimePicker';
-import type { TimePickerProps } from './types'
+import type { TimePickerProps } from '../../Types/types'
 
 const TimePickerContainer = ({startTime, endTime, onStartChange, onEndChange}:TimePickerProps) => {
 
