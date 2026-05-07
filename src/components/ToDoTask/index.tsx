@@ -1,20 +1,21 @@
 import type { TodoProps } from '../../Types/types'
 import { Checkbox, TableRow, TableCell } from '@mui/material'
-import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
+import DeleteForeverIcon from '@mui/icons-material/DeleteForever'
 
 const ToDoTask = ({todo, completeTodo, deleteTodo}:TodoProps) => {
+
   return (
-    <TableRow sx={{textDecoration: todo.completed ? 'line-through' : 'none', backgroundColor: todo.completed ? 'green' : 'none',}}>
+    <TableRow sx={(appTheme) => ({backgroundColor: todo.completed ? appTheme.palette.primary.light : 'transparent', textDecoration: todo.completed ? 'line-through' : 'none', color: todo.completed ? appTheme.palette.primary.contrastText : ''})}>
       <TableCell sx={{p: 0}}>
-        <Checkbox color="success" checked={todo.completed} onChange={() => {completeTodo(todo.id)}}/>
+        <Checkbox sx={(appTheme) => ({'&.Mui-checked': {color: appTheme.palette.primary.contrastText}})} onChange={() => {completeTodo(todo.id)}}/>
       </TableCell>
       <TableCell sx={{p: 0,}}>
-        <DeleteForeverIcon onClick={() => {deleteTodo(todo.id)}}/>
+        <DeleteForeverIcon sx={(appTheme) => ({color: todo.completed ? appTheme.palette.primary.contrastText : appTheme.palette.primary.light, cursor:'pointer', mt: 0.5})} onClick={() => {deleteTodo(todo.id)}}/>
       </TableCell>
-      <TableCell>{todo.text}</TableCell>
-      <TableCell>{todo.startTime}</TableCell>
-      <TableCell>{todo.endTime}</TableCell>
-      <TableCell>{todo.notes}</TableCell>
+      <TableCell sx={{textDecoration: 'inherit', color: 'inherit', whiteSpace: 'normal', wordBreak: 'break-word', paddingLeft: 0}}>{todo.text}</TableCell>
+      <TableCell align='right' sx={{textDecoration: 'inherit', color: 'inherit'}}>{todo.startTime}</TableCell>
+      <TableCell sx={{textDecoration: 'inherit', color: 'inherit'}}>{todo.endTime}</TableCell>
+      <TableCell sx={{textDecoration: 'inherit', color: 'inherit', whiteSpace: 'normal', wordBreak: 'break-word', paddingLeft: 0}}>{todo.notes}</TableCell>
     </TableRow>
   )
 }
