@@ -5,7 +5,7 @@ For this school assignment I have built a SPA React website to test my knowledge
 The topic of the website is to explore the facts in three categories (cats, dogs and useless facts) with data fecthed from APIs.
 
 ## Live Demo ##
-Check out my [website](https://fg-assignment-tailwind.vercel.app/).
+Check out my [website](https://fg-assignment-mui.vercel.app/).
 
 ## Tech Stack ##
 - HTML5
